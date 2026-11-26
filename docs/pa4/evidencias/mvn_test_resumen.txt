@@ -1,0 +1,22 @@
+RESUMEN mvn test (2026-11-26, JDK 21.0.12, Maven 3.10.0, Spring Boot 4.1.1)
+
+sistema-pedidos:
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.735 s -- in com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClientRevisionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.126 s -- in com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.586 s -- in com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.519 s -- in com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.072 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoServiceImplTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.278 s -- in com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests
+Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+pedidos-reportes-service:
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.580 s -- in com.isil.edu.pe.pedidos.reportes.controller.PedidoRevisionReporteControllerTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in com.isil.edu.pe.pedidos.reportes.PedidosReportesServiceApplicationTests
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.isil.edu.pe.pedidos.reportes.repository.PedidoRevisionReporteJdbcRepositoryTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 s -- in com.isil.edu.pe.pedidos.reportes.service.impl.PedidoRevisionReporteServiceImplTest
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS

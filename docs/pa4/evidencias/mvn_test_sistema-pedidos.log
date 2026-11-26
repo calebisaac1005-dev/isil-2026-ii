@@ -1,0 +1,277 @@
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:/Users/Public
+[INFO] Scanning for projects...
+[INFO] Loaded 24645 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------< com.isil.edu.pe:sistema-pedidos-springboot >-------------
+[INFO] Building sistema-pedidos-springboot 3.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ sistema-pedidos-springboot ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ sistema-pedidos-springboot ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 39 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ sistema-pedidos-springboot ---
+[INFO] Copying 3 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ sistema-pedidos-springboot ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /C:/Users/Productora Zamar/Downloads/caleb/repo/ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT/Sesión 5/sistema-pedidos-springboot/src/test/java/com/isil/edu/pe/spedidos/service/PedidoTransaccionServiceTest.java: C:\Users\Productora Zamar\Downloads\caleb\repo\ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT\Sesión 5\sistema-pedidos-springboot\src\test\java\com\isil\edu\pe\spedidos\service\PedidoTransaccionServiceTest.java uses or overrides a deprecated API.
+[INFO] /C:/Users/Productora Zamar/Downloads/caleb/repo/ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT/Sesión 5/sistema-pedidos-springboot/src/test/java/com/isil/edu/pe/spedidos/service/PedidoTransaccionServiceTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ sistema-pedidos-springboot ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Djdk.net.unixdomain.tmpdir=C:/Users/Public
+[INFO] Running com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClientRevisionTest
+10:38:22.693 [main] WARN com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClient -- pedidos-reportes-service rechazó la solicitud: HTTP 400
+10:38:22.706 [main] WARN com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClient -- pedidos-reportes-service no disponible: InternalServerError
+10:38:23.042 [main] WARN com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClient -- pedidos-reportes-service no disponible: ResourceAccessException
+10:38:23.120 [main] WARN com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClient -- pedidos-reportes-service no disponible: ResourceAccessException
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.735 s -- in com.isil.edu.pe.spedidos.client.reportes.PedidoReporteRestClientRevisionTest
+[INFO] Running com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest
+10:38:23.190 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest]: PedidoReporteWebControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:38:23.270 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest
+10:38:23.325 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest]: PedidoReporteWebControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:38:23.326 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-26T10:38:23.577-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] i.e.p.s.c.PedidoReporteWebControllerTest : Starting PedidoReporteWebControllerTest using Java 21.0.12.1 with PID 30264 (started by Productora Zamar in C:\Users\Productora Zamar\Downloads\caleb\repo\ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT\Sesión 5\sistema-pedidos-springboot)
+2026-11-26T10:38:23.578-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] i.e.p.s.c.PedidoReporteWebControllerTest : The following 1 profile is active: "test"
+2026-11-26T10:38:23.945-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T10:38:23.982-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 31 ms. Found 1 JPA repository interface.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Productora Zamar\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-26T10:38:25.383-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-26T10:38:25.489-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-26T10:38:25.931-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T10:38:26.027-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-26T10:38:26.223-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:pedidosdb_test user=ADMIN
+2026-11-26T10:38:26.225-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-26T10:38:26.241-05:00  WARN 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T10:38:26.260-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pedidosdb_test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: pedidosdb_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-26T10:38:26.836-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T10:38:26.872-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T10:38:26.979-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-26T10:38:27.574-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-11-26T10:38:28.148-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] i.e.p.s.c.PedidoReporteWebControllerTest : Started PedidoReporteWebControllerTest in 4.789 seconds (process running for 6.22)
+2026-11-26T10:38:28.180-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:28.180-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:28.182-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.126 s -- in com.isil.edu.pe.spedidos.controller.PedidoReporteWebControllerTest
+[INFO] Running com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest
+2026-11-26T10:38:28.278-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest]: PedidoSecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:28.279-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest
+2026-11-26T10:38:28.279-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest]: PedidoSecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:28.281-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-26T10:38:28.306-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.e.p.s.c.PedidoSecurityIntegrationTest : Starting PedidoSecurityIntegrationTest using Java 21.0.12.1 with PID 30264 (started by Productora Zamar in C:\Users\Productora Zamar\Downloads\caleb\repo\ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT\Sesión 5\sistema-pedidos-springboot)
+2026-11-26T10:38:28.306-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.e.p.s.c.PedidoSecurityIntegrationTest : The following 1 profile is active: "test"
+2026-11-26T10:38:28.456-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T10:38:28.470-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 1 JPA repository interface.
+2026-11-26T10:38:28.542-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-26T10:38:28.582-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T10:38:28.583-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-26T10:38:28.584-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:pedidosdb_test user=ADMIN
+2026-11-26T10:38:28.584-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-26T10:38:28.585-05:00  WARN 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T10:38:28.586-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pedidosdb_test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: pedidosdb_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-26T10:38:28.617-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T10:38:28.621-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T10:38:28.769-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-11-26T10:38:28.828-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.e.p.s.c.PedidoSecurityIntegrationTest : Started PedidoSecurityIntegrationTest in 0.541 seconds (process running for 6.899)
+2026-11-26T10:38:28.830-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:28.830-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:28.832-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-26T10:38:28.848-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:28.848-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:28.848-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-26T10:38:28.860-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:28.860-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:28.860-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.586 s -- in com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest
+[INFO] Running com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest
+2026-11-26T10:38:28.865-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest]: SupervisionPedidoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:28.866-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest
+2026-11-26T10:38:28.868-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest]: SupervisionPedidoControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:28.868-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-26T10:38:28.885-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .e.p.s.c.SupervisionPedidoControllerTest : Starting SupervisionPedidoControllerTest using Java 21.0.12.1 with PID 30264 (started by Productora Zamar in C:\Users\Productora Zamar\Downloads\caleb\repo\ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT\Sesión 5\sistema-pedidos-springboot)
+2026-11-26T10:38:28.885-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .e.p.s.c.SupervisionPedidoControllerTest : The following 1 profile is active: "test"
+2026-11-26T10:38:29.000-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T10:38:29.014-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 1 JPA repository interface.
+2026-11-26T10:38:29.098-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-26T10:38:29.121-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T10:38:29.122-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-26T10:38:29.123-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:pedidosdb_test user=ADMIN
+2026-11-26T10:38:29.123-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-26T10:38:29.124-05:00  WARN 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T10:38:29.124-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pedidosdb_test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: pedidosdb_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-26T10:38:29.149-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T10:38:29.151-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T10:38:29.285-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-11-26T10:38:29.331-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .e.p.s.c.SupervisionPedidoControllerTest : Started SupervisionPedidoControllerTest in 0.461 seconds (process running for 7.402)
+2026-11-26T10:38:29.333-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.333-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.334-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-26T10:38:29.348-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.348-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.348-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-26T10:38:29.363-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.363-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.364-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-26T10:38:29.368-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.368-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.368-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-26T10:38:29.372-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.372-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.372-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-26T10:38:29.378-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-26T10:38:29.378-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-26T10:38:29.379-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.519 s -- in com.isil.edu.pe.spedidos.controller.SupervisionPedidoControllerTest
+[INFO] Running com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest
+2026-11-26T10:38:29.389-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest]: PedidoRevisionRollbackIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:29.399-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest
+2026-11-26T10:38:29.401-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest]: PedidoRevisionRollbackIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:29.402-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-26T10:38:29.419-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.PedidoRevisionRollbackIntegrationTest : Starting PedidoRevisionRollbackIntegrationTest using Java 21.0.12.1 with PID 30264 (started by Productora Zamar in C:\Users\Productora Zamar\Downloads\caleb\repo\ADVANCED-BUSINESS-APPLICATION-DEVELOPMENT\Sesión 5\sistema-pedidos-springboot)
+2026-11-26T10:38:29.420-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.PedidoRevisionRollbackIntegrationTest : The following 1 profile is active: "test"
+2026-11-26T10:38:29.516-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-26T10:38:29.525-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 8 ms. Found 1 JPA repository interface.
+2026-11-26T10:38:29.570-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-26T10:38:29.595-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-26T10:38:29.596-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-11-26T10:38:29.597-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:pedidosdb_test user=ADMIN
+2026-11-26T10:38:29.597-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-11-26T10:38:29.598-05:00  WARN 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-26T10:38:29.598-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pedidosdb_test]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: pedidosdb_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-26T10:38:29.625-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-26T10:38:29.628-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-26T10:38:29.910-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-11-26T10:38:30.062-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .i.PedidoRevisionRollbackIntegrationTest : Started PedidoRevisionRollbackIntegrationTest in 0.657 seconds (process running for 8.133)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.072 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoRevisionRollbackIntegrationTest
+[INFO] Running com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest
+2026-11-26T10:38:30.462-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest]: PedidoRevisionServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.465-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest
+2026-11-26T10:38:30.466-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest]: PedidoRevisionServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.467-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoRevisionServiceIntegrationTest
+[INFO] Running com.isil.edu.pe.spedidos.service.impl.PedidoServiceImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.isil.edu.pe.spedidos.service.impl.PedidoServiceImplTest
+[INFO] Running com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest
+2026-11-26T10:38:30.697-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest]: PedidoTransaccionServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.709-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest
+2026-11-26T10:38:30.710-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest]: PedidoTransaccionServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.711-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.278 s -- in com.isil.edu.pe.spedidos.service.PedidoTransaccionServiceTest
+[INFO] Running com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests
+2026-11-26T10:38:30.977-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests]: SistemaPedidosSpringbootApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.983-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests
+2026-11-26T10:38:30.984-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests]: SistemaPedidosSpringbootApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T10:38:30.984-05:00  INFO 30264 --- [sistema-pedidos-springboot] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplication for test class com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.587 s
+[INFO] Finished at: 2026-11-26T10:38:31-05:00
+[INFO] ------------------------------------------------------------------------
