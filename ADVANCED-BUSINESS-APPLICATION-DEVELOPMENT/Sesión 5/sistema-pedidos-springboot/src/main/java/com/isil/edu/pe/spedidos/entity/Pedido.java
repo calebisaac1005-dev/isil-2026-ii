@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.ColumnDefault;
 
 /**
  * Entidad que representa un pedido realizado por un cliente.
@@ -40,6 +41,16 @@ public class Pedido {
 
   @Column(nullable = false)
   private LocalDateTime fecha;
+
+  /**
+   * PA4: indica si el pedido ya fue revisado. Valor inicial {@code false}.
+   * Solo se modifica mediante PedidoRevisionJdbcRepository dentro de la
+   * transacción de revisión; {@code updatable = false} impide que un
+   * {@code save()} de JPA sobrescriba una revisión confirmada.
+   */
+  @ColumnDefault("false")
+  @Column(nullable = false, updatable = false)
+  private boolean revisado = false;
 
   public Pedido() {
   }
@@ -129,5 +140,13 @@ public class Pedido {
 
   public void setFecha(LocalDateTime fecha) {
     this.fecha = fecha;
+  }
+
+  public boolean isRevisado() {
+    return revisado;
+  }
+
+  public void setRevisado(boolean revisado) {
+    this.revisado = revisado;
   }
 }
