@@ -33,6 +33,11 @@ public class SecurityConfig {
               .hasAnyRole("OPERADOR", "CONSULTA")
             .requestMatchers(HttpMethod.GET, "/reportes/pedido", "/reportes/pedido/**")
               .hasAnyRole("OPERADOR", "CONSULTA")
+            // PA4: supervisión visible para ambos roles; revisar solo OPERADOR (CSRF activo).
+            .requestMatchers(HttpMethod.GET, "/supervision/pedidos")
+              .hasAnyRole("OPERADOR", "CONSULTA")
+            .requestMatchers(HttpMethod.POST, "/supervision/pedidos/*/revisar")
+              .hasRole("OPERADOR")
             .anyRequest().authenticated()
         )
         .formLogin(Customizer.withDefaults())
