@@ -1,0 +1,77 @@
+@startuml arquitectura_pa4_revision
+' Sistema de Pedidos - PA4: modulo de revision y trazabilidad de pedidos
+' Diagrama de componentes UML 2 (Spring Boot 4.1)
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam linetype polyline
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 60
+skinparam ranksep 55
+skinparam dpi 150
+skinparam packageStyle rectangle
+skinparam ArrowFontSize 11
+
+title Sistema de Pedidos - Diagrama de componentes del módulo de revisión (PA4)
+
+actor "Usuario\n(OPERADOR, CONSULTA)" as usuario
+node "Navegador web" as navegador
+
+node "sistema-pedidos-springboot\nSpring Boot 4.1 · Tomcat embebido · :8081" as app {
+
+  package "Seguridad" {
+    [SecurityFilterChain\n(autenticación, roles, CSRF)] as security
+  }
+
+  package "Presentación (Spring MVC)" {
+    [DispatcherServlet] as dispatcher
+    [SupervisionPedidoController\n<<@Controller>>] as supCtl
+    artifact "supervision-pedidos.jsp" as jsp
+    [PedidoController\n<<@Controller>>] as pedidoCtl
+  }
+
+  package "Negocio" {
+    [PedidoRevisionServiceImpl\n<<@Transactional>>] as revisionSvc
+    [PedidoServiceImpl] as pedidoSvc
+  }
+
+  package "Acceso a datos e integración" {
+    [PedidoRevisionJdbcRepository\n<<Spring JDBC>>] as revisionRepo
+    [PedidoReporteRestClient\n<<RestClient>>] as reporteClient
+    [InventarioRestClient\n<<RestClient>>] as invClient
+  }
+}
+
+node "pedidos-reportes-service\nSpring Boot 4.1 · :8083" as rep {
+  [PedidoRevisionReporteController\n<<@RestController>>] as restCtl
+  [PedidoRevisionReporteServiceImpl\n<<@Service>>] as reporteSvc
+  [PedidoRevisionReporteJdbcRepository\n<<Spring JDBC>>] as reporteRepo
+}
+
+database "MySQL 8.4 · pedidosdb\npedido (+ revisado)\npedido_revision" as mysql
+
+node "inventario-service\nJakarta EE 11 · WildFly 41 · :8082" as inventario <<dependencia externa>>
+database "SQL Server\nInventarioDB" as sqlserver
+
+usuario --> navegador
+navegador --> security : HTTP
+security --> dispatcher : petición autenticada\ny autorizada por rol
+dispatcher --> supCtl : GET /supervision/pedidos\nPOST /supervision/pedidos/{id}/revisar
+dispatcher --> pedidoCtl : GET, POST /pedidos
+supCtl -right-> jsp : Model
+
+supCtl --> revisionSvc : PedidoRevisionService
+supCtl --> reporteClient : PedidoReporteClient
+pedidoCtl --> pedidoSvc
+revisionSvc --> revisionRepo
+pedidoSvc --> invClient
+
+revisionRepo --> mysql : transacción local\nUPDATE pedido + INSERT pedido_revision
+reporteClient --> restCtl : HTTP/JSON\n/api/v1/pedidos/revisiones\n/api/v1/pedidos/estadisticas/revisiones
+restCtl --> reporteSvc
+reporteSvc --> reporteRepo
+reporteRepo --> mysql : SELECT parametrizado
+invClient ..> inventario : HTTP/JSON\nreserva de stock
+inventario --> sqlserver
+@enduml
