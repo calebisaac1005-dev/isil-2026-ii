@@ -1,3 +1,26 @@
+# PA4 · Revisión y trazabilidad de pedidos (Caleb Isaac Sotomayor Castillo · NRC 4622)
+
+> Detalle completo (requisitos, orden de arranque, variables, esquema, rutas, JSON, roles, pruebas y limitaciones) en el [README de la raíz del repositorio](../../../README.md).
+
+| Aspecto | PA4 en este proyecto (:8081) |
+|---|---|
+| Esquema | `database/pa4_revision_pedidos.sql`: `pedido.revisado` + `pedido_revision` (FK y UNIQUE) |
+| Transacción local | `PedidoRevisionServiceImpl.revisarPedido` con `@Transactional`: `UPDATE pedido` + `INSERT pedido_revision` (Spring JDBC, SQL parametrizado) |
+| MVC | `GET /supervision/pedidos?estado=` y `POST /supervision/pedidos/{id}/revisar` (PRG, CSRF) · vista `supervision-pedidos.jsp` |
+| Roles | GET: OPERADOR y CONSULTA · POST: solo OPERADOR |
+| Cliente HTTP | `PedidoReporteClient.listarRevisiones` / `obtenerEstadisticasRevision` → `pedidos-reportes-service` (:8083) |
+| Errores | 400 validación · 404 inexistente · 409 duplicada · 503 reportes no disponible (sin trazas técnicas) |
+| Pruebas nuevas | `PedidoRevisionServiceIntegrationTest`, `PedidoRevisionRollbackIntegrationTest`, `PedidoReporteRestClientRevisionTest`, `SupervisionPedidoControllerTest` (18) |
+| Postman | `postman/PA4-revision-pedidos.postman_collection.json` |
+
+```bash
+mysql -u root -p < database/pa4_revision_pedidos.sql
+mvn test          # 31 pruebas, 0 fallos (no requiere :8083: el cliente se aísla con Mockito)
+mvn spring-boot:run
+```
+
+---
+
 # Sistema de Pedidos — Spring Boot
 
 > Proyecto académico evolutivo · **Desarrollo de Aplicaciones Empresariales Avanzado** · ISIL  
