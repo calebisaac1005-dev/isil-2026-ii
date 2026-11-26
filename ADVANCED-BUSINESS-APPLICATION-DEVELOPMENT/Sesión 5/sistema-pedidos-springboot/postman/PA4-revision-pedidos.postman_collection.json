@@ -1,0 +1,471 @@
+{
+  "info": {
+    "name": "PA4 - Revisión de pedidos (Caleb Sotomayor, NRC 4622)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Flujo PA4: login con CSRF, recursos REST nuevos de pedidos-reportes-service y revisión transaccional con PRG, 409, 400, 404 y 403."
+  },
+  "item": [
+    {
+      "name": "1. Autenticación (Spring Security + CSRF)",
+      "item": [
+        {
+          "name": "GET login (obtener token CSRF)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{app}}/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 y formulario con _csrf\", () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include(\"_csrf\"); });",
+                  "const m = pm.response.text().match(/name=\"_csrf\"[^>]*value=\"([^\"]+)\"/);",
+                  "if (m) { pm.collectionVariables.set(\"csrf\", m[1]); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST login operador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/login",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "operador",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{operadorPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"302 tras autenticarse\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"no redirige a error\", () => pm.expect(pm.response.headers.get(\"Location\")).to.not.include(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. pedidos-reportes-service (:8083)",
+      "item": [
+        {
+          "name": "GET revisiones?estado=PENDIENTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rep}}/revisiones?estado=PENDIENTE"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 JSON\", () => { pm.response.to.have.status(200); pm.response.to.be.json; });",
+                  "const l = pm.response.json();",
+                  "pm.test(\"todos PENDIENTE y sin observación\", () => l.forEach(p => { pm.expect(p.estado).to.eql(\"PENDIENTE\"); pm.expect(p).to.not.have.property(\"observacion\"); }));",
+                  "if (l.length) { pm.collectionVariables.set(\"pedidoPendiente\", l[l.length-1].id); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "GET revisiones?estado=REVISADO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rep}}/revisiones?estado=REVISADO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 JSON\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"revisados con observación y fechaRevision\", () => pm.response.json().forEach(p => { pm.expect(p.revisado).to.eql(true); pm.expect(p.observacion).to.be.a(\"string\"); pm.expect(p.fechaRevision).to.be.a(\"string\"); }));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "GET revisiones?estado=ANULADO (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rep}}/revisiones?estado=ANULADO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400 ProblemDetail\", () => { pm.response.to.have.status(400); pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"); pm.expect(pm.response.json().title).to.eql(\"Parámetro inválido\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "GET estadisticas/revisiones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rep}}/estadisticas/revisiones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 y DTO completo\", () => { pm.response.to.have.status(200); const e = pm.response.json(); pm.expect(e).to.have.all.keys(\"totalPedidos\",\"totalRevisados\",\"totalPendientes\",\"porcentajeRevisado\"); pm.expect(e.totalRevisados + e.totalPendientes).to.eql(e.totalPedidos); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Revisión de pedido (sistema-pedidos :8081)",
+      "item": [
+        {
+          "name": "GET supervisión (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 vista de supervisión\", () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include(\"Supervisión de pedidos\"); });",
+                  "const m = pm.response.text().match(/name=\"_csrf\"[^>]*value=\"([^\"]+)\"/);",
+                  "if (m) { pm.collectionVariables.set(\"csrf\", m[1]); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST revisar pedido pendiente (302 PRG)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/{{pedidoPendiente}}/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "Revisión registrada desde Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"302 a /supervision/pedidos (PRG)\", () => { pm.response.to.have.status(302); pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/supervision/pedidos\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST revisar el mismo pedido (409)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/{{pedidoPendiente}}/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "Segundo intento",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"409 duplicada\", () => { pm.response.to.have.status(409); pm.expect(pm.response.text()).to.include(\"ya fue revisado\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST pedidoId = 0 (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/0/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "Observación",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400 validación\", () => { pm.response.to.have.status(400); pm.expect(pm.response.text()).to.include(\"mayor que cero\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST observación vacía (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/{{pedidoPendiente}}/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "  ",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"400 observación obligatoria\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"no 5xx\", () => pm.expect(pm.response.code).to.be.below(500));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST ID inexistente (404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/999999/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "Observación",
+                  "type": "text"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"404 inexistente\", () => { pm.response.to.have.status(404); pm.expect(pm.response.text()).to.include(\"No existe un pedido\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "POST sin token CSRF (403)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{app}}/supervision/pedidos/{{pedidoPendiente}}/revisar",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "observacion",
+                  "value": "Sin token",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 sin CSRF\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "GET revisiones?estado=REVISADO incluye el pedido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rep}}/revisiones?estado=REVISADO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = Number(pm.collectionVariables.get(\"pedidoPendiente\"));",
+                  "pm.test(\"el pedido revisado aparece con su observación\", () => { const p = pm.response.json().find(x => x.id === id); pm.expect(p).to.not.be.undefined; pm.expect(p.observacion).to.eql(\"Revisión registrada desde Postman\"); });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "app",
+      "value": "http://localhost:8081/sistema-pedidos"
+    },
+    {
+      "key": "rep",
+      "value": "http://localhost:8083/pedidos-reportes-service/api/v1/pedidos"
+    },
+    {
+      "key": "operadorPassword",
+      "value": "OperadorDemo2026!",
+      "description": "Contraseña de laboratorio (valor por defecto de application.properties)."
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "pedidoPendiente",
+      "value": ""
+    }
+  ]
+}
